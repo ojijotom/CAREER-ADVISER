@@ -151,37 +151,23 @@ TEMPLATES = [
 # DATABASE - MYSQL
 # ============================================================
 
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.mysql",
-        "NAME": os.getenv(
-            "DB_NAME",
-            "career_intelligence_db"
-        ),
-        "USER": os.getenv(
-            "DB_USER",
-            "career_app"
-        ),
-        "PASSWORD": os.getenv(
-            "DB_PASSWORD",
-            ""
-        ),
-        "HOST": os.getenv(
-            "DB_HOST",
-            "127.0.0.1"
-        ),
-        "PORT": os.getenv(
-            "DB_PORT",
-            "3307"
-        ),
+        "NAME": os.getenv("DB_NAME", "career_intelligence_db"),
+        "USER": os.getenv("DB_USER", "career_app"),
+        "PASSWORD": os.getenv("DB_PASSWORD", ""),
+        "HOST": os.getenv("DB_HOST", "127.0.0.1"),
+        "PORT": os.getenv("DB_PORT", "3307"),
         "OPTIONS": {
-    "charset": "utf8mb4",
-    "ssl": {},
-},
-      },
+            "charset": "utf8mb4",
+            "ssl": {
+                "server_hostname": os.getenv("DB_HOST", "127.0.0.1"),
+            },
+        },
     }
 }
-
 
 # ============================================================
 # PASSWORD VALIDATION
