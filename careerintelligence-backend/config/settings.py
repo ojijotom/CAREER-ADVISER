@@ -172,9 +172,10 @@ DATABASES = {
             "DB_PORT",
             "3307"
         ),
-        "OPTIONS": {
-            "charset": "utf8mb4",
-        },
+      "OPTIONS": {
+    "charset": "utf8mb4",
+    "ssl": {},
+},
     }
 }
 
