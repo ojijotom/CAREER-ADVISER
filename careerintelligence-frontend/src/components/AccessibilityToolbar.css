@@ -1,0 +1,324 @@
+
+.accessibility-toolbar {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 9999;
+  font-family: Arial, sans-serif;
+}
+
+.accessibility-trigger {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 19px;
+  border: 2px solid #ffffff;
+  border-radius: 35px;
+  background: #123b65;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+.accessibility-trigger span:first-child {
+  font-size: 23px;
+}
+
+.accessibility-trigger:hover {
+  background: #205a91;
+}
+
+.accessibility-panel {
+  position: absolute;
+  right: 0;
+  bottom: 65px;
+  width: min(340px, calc(100vw - 32px));
+  max-height: min(75vh, 650px);
+  overflow-y: auto;
+  padding: 20px;
+  border: 2px solid #cbd5e1;
+  border-radius: 15px;
+  background: #ffffff;
+  color: #172033;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.accessibility-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.accessibility-heading h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.accessibility-heading button {
+  width: 36px;
+  height: 36px;
+  font-size: 25px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.accessibility-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 14px 0;
+  border-top: 1px solid #dbe2ea;
+}
+
+.accessibility-group h3 {
+  margin: 0 0 5px;
+  font-size: 15px;
+}
+
+.accessibility-group button,
+.accessibility-reset {
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #172033;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.accessibility-group button:hover,
+.accessibility-reset:hover {
+  background: #dbeafe;
+}
+
+.accessibility-group button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.accessibility-button-row {
+  display: flex;
+  gap: 7px;
+}
+
+.accessibility-button-row button {
+  flex: 1;
+  min-width: 0;
+}
+
+.accessibility-reset {
+  width: 100%;
+  background: #123b65;
+  color: white;
+  border-color: #123b65;
+}
+
+.accessibility-reset:hover {
+  background: #205a91;
+  color: white;
+}
+
+.accessibility-message {
+  min-height: 20px;
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.accessibility-toolbar button:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 3px;
+}
+
+/* =====================================
+   HIGH CONTRAST MODE
+   ===================================== */
+
+/* Main page */
+html.a11y-high-contrast body {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* Common cards and content containers */
+html.a11y-high-contrast body .card,
+html.a11y-high-contrast body .feature,
+html.a11y-high-contrast body .hero-panel,
+html.a11y-high-contrast body .insight-box,
+html.a11y-high-contrast body .stat-card,
+html.a11y-high-contrast body .dashboard-card,
+html.a11y-high-contrast body .panel,
+html.a11y-high-contrast body .modal,
+html.a11y-high-contrast body .table-container,
+html.a11y-high-contrast body .table-responsive {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+/* General text */
+html.a11y-high-contrast body h1,
+html.a11y-high-contrast body h2,
+html.a11y-high-contrast body h3,
+html.a11y-high-contrast body h4,
+html.a11y-high-contrast body h5,
+html.a11y-high-contrast body h6,
+html.a11y-high-contrast body p,
+html.a11y-high-contrast body span,
+html.a11y-high-contrast body strong,
+html.a11y-high-contrast body label,
+html.a11y-high-contrast body li,
+html.a11y-high-contrast body td,
+html.a11y-high-contrast body th {
+  color: #ffffff !important;
+}
+
+/* Links */
+html.a11y-high-contrast body a {
+  color: #ffff00 !important;
+  text-decoration: underline !important;
+}
+
+/* Buttons */
+html.a11y-high-contrast body button {
+  background: #000000 !important;
+  color: #ffff00 !important;
+  border: 2px solid #ffffff !important;
+}
+
+/* Button hover */
+html.a11y-high-contrast body button:hover {
+  background: #333333 !important;
+}
+
+/* Form controls */
+html.a11y-high-contrast body input,
+html.a11y-high-contrast body textarea,
+html.a11y-high-contrast body select {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+/* Placeholder text */
+html.a11y-high-contrast body input::placeholder,
+html.a11y-high-contrast body textarea::placeholder {
+  color: #cccccc !important;
+  opacity: 1;
+}
+
+/* Tables */
+html.a11y-high-contrast body table,
+html.a11y-high-contrast body thead,
+html.a11y-high-contrast body tbody,
+html.a11y-high-contrast body tr {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+/* Status indicators */
+html.a11y-high-contrast body .success,
+html.a11y-high-contrast body .error,
+html.a11y-high-contrast body .warning,
+html.a11y-high-contrast body .badge {
+  border: 1px solid #ffffff !important;
+}
+
+/* Accessibility panel */
+html.a11y-high-contrast .accessibility-panel {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+html.a11y-high-contrast .accessibility-panel h2,
+html.a11y-high-contrast .accessibility-panel h3,
+html.a11y-high-contrast .accessibility-panel p {
+  color: #ffffff !important;
+}
+
+html.a11y-high-contrast .accessibility-panel button {
+  background: #000000 !important;
+  color: #ffff00 !important;
+  border: 2px solid #ffffff !important;
+}
+
+/* Keep the floating accessibility button visible */
+html.a11y-high-contrast .accessibility-trigger {
+  background: #000000 !important;
+  color: #ffff00 !important;
+}
+
+/* =====================================
+   READABLE FONT MODE
+   ===================================== */
+
+html.a11y-readable-font body {
+  font-family: Arial, Verdana, sans-serif !important;
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+}
+
+html.a11y-readable-font body p,
+html.a11y-readable-font body li {
+  line-height: 1.9;
+}
+
+/* =====================================
+   REDUCED MOTION
+   ===================================== */
+
+html.a11y-reduced-motion *,
+html.a11y-reduced-motion *::before,
+html.a11y-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* =====================================
+   SMALLER SCREENS
+   ===================================== */
+
+@media (max-width: 480px) {
+  .accessibility-toolbar {
+    right: 12px;
+    bottom: 15px;
+  }
+
+  .accessibility-trigger {
+    padding: 11px 14px;
+  }
+
+  .accessibility-trigger-label {
+    font-size: 13px;
+  }
+
+  .accessibility-panel {
+    right: 0;
+  }
+}
+
+
+.accessibility-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.accessibility-mic-trigger {
+  background: #14532d;
+}
+
+.accessibility-mic-trigger:hover {
+  background: #166534;
+}
