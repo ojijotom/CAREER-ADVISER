@@ -1,37 +1,31 @@
 # ◈ CAREER INTELLIGENCE
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/CAREER_INTELLIGENCE-6C63FF?style=for-the-badge&labelColor=101828](https://img.shields.io/badge/CAREER_INTELLIGENCE-6C63FF?style=for-the-badge\&labelColor=101828)" alt="Career Intelligence" /> \</p>
+![Career Intelligence](https://img.shields.io/badge/CAREER_INTELLIGENCE-6C63FF?style=for-the-badge&labelColor=101828)
 
-\<h3 align="center">   \<br>   Empowering Talent.\<br>   Connecting Education.\<br>   Transforming Careers. \</h3>
+### Empowering Talent. Connecting Education. Transforming Careers.
 
-\<p align="center">   An intelligent ecosystem where skills meet opportunity.\<br>   Connecting students, employers, and universities through data-driven career intelligence. \</p>
+An intelligent ecosystem where skills meet opportunity.
 
-\<p align="center">   \<a href="[https://github.com/ojijotom/FINAL-CAREER-INTELLIGENCE](https://github.com/ojijotom/FINAL-CAREER-INTELLIGENCE)">     \<img src="[https://img.shields.io/badge/EXPLORE_PROJECT-6366F1?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/EXPLORE_PROJECT-6366F1?style=for-the-badge\&logo=github\&logoColor=white)" alt="Explore Project" />   \</a>   \<img src="[https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-F59E0B?style=for-the-badge](https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-F59E0B?style=for-the-badge)" alt="In Development" /> \</p>
+Connecting students, employers, and universities through data-driven career intelligence.
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black](https://img.shields.io/badge/React-61DAFB?style=flat-square\&logo=react\&logoColor=black)" alt="React" />   \<img src="[https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square\&logo=typescript\&logoColor=white)" alt="TypeScript" />   \<img src="[https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white](https://img.shields.io/badge/Vite-646CFF?style=flat-square\&logo=vite\&logoColor=white)" alt="Vite" />   \<img src="[https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=flat-square\&logo=python\&logoColor=white)" alt="Python" />   \<img src="[https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white](https://img.shields.io/badge/Django-092E20?style=flat-square\&logo=django\&logoColor=white)" alt="Django" />   \<img src="[https://img.shields.io/badge/MariaDB-003545?style=flat-square&logo=mariadb&logoColor=white](https://img.shields.io/badge/MariaDB-003545?style=flat-square\&logo=mariadb\&logoColor=white)" alt="MariaDB" /> \</p>
+[![Explore Project](https://img.shields.io/badge/EXPLORE_PROJECT-6366F1?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ojijotom/FINAL-CAREER-INTELLIGENCE)
+
+![Status](https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-F59E0B?style=for-the-badge)
+
+![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white)
+![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=flat-square&logo=mariadb&logoColor=white)
 
 ---
-
-\<div align="center">
 
 ### THE FUTURE OF CAREER DEVELOPMENT
 
 **Education → Skills → Intelligence → Opportunity**
 
-\</div>
-
 ---
-
-
-
-### THE FUTURE OF CAREER DEVELOPMENT
-
-**Education → Skills → Intelligence → Opportunity**
-
-\</div>
-
----
-
 ## `01` · THE VISION
 
 > Education tells you what someone has learned. Career Intelligence helps discover what they can become.
