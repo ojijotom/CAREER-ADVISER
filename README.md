@@ -1,25 +1,28 @@
 # ◈ CAREER INTELLIGENCE
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/CAREER_INTELLIGENCE-6C63FF?style=for-the-badge&labelColor=101828](https://img.shields.io/badge/CAREER_INTELLIGENCE-6C63FF?style=for-the-badge\&labelColor=101828)" />
-\</p>
+\<p align="center">   \<img src="[https://img.shields.io/badge/CAREER_INTELLIGENCE-6C63FF?style=for-the-badge&labelColor=101828](https://img.shields.io/badge/CAREER_INTELLIGENCE-6C63FF?style=for-the-badge\&labelColor=101828)" alt="Career Intelligence" /> \</p>
 
-\<h3 align="center">
-&#x20; \<br/>
-&#x20; Empowering Talent.\<br/>
-&#x20; Connecting Education.\<br/>
-&#x20; Transforming Careers.
-\</h3>
+\<h3 align="center">   \<br>   Empowering Talent.\<br>   Connecting Education.\<br>   Transforming Careers. \</h3>
 
-\<p align="center">   An intelligent ecosystem where skills meet opportunity.\<br/>   Connecting students, employers, and universities through data-driven career intelligence. \</p>
+\<p align="center">   An intelligent ecosystem where skills meet opportunity.\<br>   Connecting students, employers, and universities through data-driven career intelligence. \</p>
 
-\<p align="center">   \<a href="[https://github.com/ojijotom/FINAL-CAREER-INTELLIGENCE](https://github.com/ojijotom/FINAL-CAREER-INTELLIGENCE)">     \<img src="[https://img.shields.io/badge/EXPLORE_PROJECT-6366F1?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/EXPLORE_PROJECT-6366F1?style=for-the-badge\&logo=github\&logoColor=white)" />   \</a>   \<img src="[https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-F59E0B?style=for-the-badge](https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-F59E0B?style=for-the-badge)" /> \</p>
+\<p align="center">   \<a href="[https://github.com/ojijotom/FINAL-CAREER-INTELLIGENCE](https://github.com/ojijotom/FINAL-CAREER-INTELLIGENCE)">     \<img src="[https://img.shields.io/badge/EXPLORE_PROJECT-6366F1?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/EXPLORE_PROJECT-6366F1?style=for-the-badge\&logo=github\&logoColor=white)" alt="Explore Project" />   \</a>   \<img src="[https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-F59E0B?style=for-the-badge](https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-F59E0B?style=for-the-badge)" alt="In Development" /> \</p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black](https://img.shields.io/badge/React-61DAFB?style=flat-square\&logo=react\&logoColor=black)" />   \<img src="[https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square\&logo=typescript\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white](https://img.shields.io/badge/Vite-646CFF?style=flat-square\&logo=vite\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=flat-square\&logo=python\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white](https://img.shields.io/badge/Django-092E20?style=flat-square\&logo=django\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/MariaDB-003545?style=flat-square&logo=mariadb&logoColor=white](https://img.shields.io/badge/MariaDB-003545?style=flat-square\&logo=mariadb\&logoColor=white)" /> \</p>
+\<p align="center">   \<img src="[https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black](https://img.shields.io/badge/React-61DAFB?style=flat-square\&logo=react\&logoColor=black)" alt="React" />   \<img src="[https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square\&logo=typescript\&logoColor=white)" alt="TypeScript" />   \<img src="[https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white](https://img.shields.io/badge/Vite-646CFF?style=flat-square\&logo=vite\&logoColor=white)" alt="Vite" />   \<img src="[https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=flat-square\&logo=python\&logoColor=white)" alt="Python" />   \<img src="[https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white](https://img.shields.io/badge/Django-092E20?style=flat-square\&logo=django\&logoColor=white)" alt="Django" />   \<img src="[https://img.shields.io/badge/MariaDB-003545?style=flat-square&logo=mariadb&logoColor=white](https://img.shields.io/badge/MariaDB-003545?style=flat-square\&logo=mariadb\&logoColor=white)" alt="MariaDB" /> \</p>
 
 ---
 
 \<div align="center">
+
+### THE FUTURE OF CAREER DEVELOPMENT
+
+**Education → Skills → Intelligence → Opportunity**
+
+\</div>
+
+---
+
+
 
 ### THE FUTURE OF CAREER DEVELOPMENT
 
