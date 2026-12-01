@@ -1,374 +1,352 @@
-🚀 CAREER INTELLIGENCE PLATFORM
-<h3 align="center">🌍 Empowering Talent • Connecting Education • Transforming Careers</h3>
+# ◈ CAREER INTELLIGENCE
 
-<p align="center">
-<b>An Intelligent Career Guidance, Skills Assessment & Employment Matching Ecosystem</b>
-</p>
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/CAREER_INTELLIGENCE-6C63FF?style=for-the-badge&labelColor=101828](https://img.shields.io/badge/CAREER_INTELLIGENCE-6C63FF?style=for-the-badge\&labelColor=101828)" />
+\</p>
 
-<p align="center">
-<img src="https://img.shields.io/badge/Project-Career%20Intelligence-6366F1?style=for-the-badge&logo=target&logoColor=white" />
-<img src="https://img.shields.io/badge/Status-In%20Development-orange?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Platform-Web%20Application-0EA5E9?style=for-the-badge&logo=googlechrome&logoColor=white" />
-</p>
+\<h3 align="center">
+&#x20; \<br/>
+&#x20; Empowering Talent.\<br/>
+&#x20; Connecting Education.\<br/>
+&#x20; Transforming Careers.
+\</h3>
 
-<p align="center">
-<img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" />
-<img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" />
-<img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" />
-<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
-<img src="https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white" />
-<img src="https://img.shields.io/badge/MariaDB-003545?style=flat-square&logo=mariadb&logoColor=white" />
-</p>
+\<p align="center">   An intelligent ecosystem where skills meet opportunity.\<br/>   Connecting students, employers, and universities through data-driven career intelligence. \</p>
 
-🌟 01. Project Overview
-Career Intelligence Platform is a modern, intelligent and inclusive digital ecosystem designed to bridge the gap between education, professional skills and employment opportunities.
+\<p align="center">   \<a href="[https://github.com/ojijotom/FINAL-CAREER-INTELLIGENCE](https://github.com/ojijotom/FINAL-CAREER-INTELLIGENCE)">     \<img src="[https://img.shields.io/badge/EXPLORE_PROJECT-6366F1?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/EXPLORE_PROJECT-6366F1?style=for-the-badge\&logo=github\&logoColor=white)" />   \</a>   \<img src="[https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-F59E0B?style=for-the-badge](https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-F59E0B?style=for-the-badge)" /> \</p>
 
-The platform brings together students, employers and universities in one connected environment, using intelligent analysis, career recommendations, skill-gap identification and employment matching to improve career development and recruitment.
+\<p align="center">   \<img src="[https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black](https://img.shields.io/badge/React-61DAFB?style=flat-square\&logo=react\&logoColor=black)" />   \<img src="[https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square\&logo=typescript\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white](https://img.shields.io/badge/Vite-646CFF?style=flat-square\&logo=vite\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=flat-square\&logo=python\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white](https://img.shields.io/badge/Django-092E20?style=flat-square\&logo=django\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/MariaDB-003545?style=flat-square&logo=mariadb&logoColor=white](https://img.shields.io/badge/MariaDB-003545?style=flat-square\&logo=mariadb\&logoColor=white)" /> \</p>
 
-Rather than simply helping users search for jobs, Career Intelligence focuses on understanding individual capabilities, identifying professional opportunities and guiding users towards meaningful career growth.
+---
 
-💡 Our Mission
-To transform how individuals discover careers, develop professional skills and connect with employment opportunities through intelligent technology and data-driven insights.
+\<div align="center">
 
-🎯 02. Core Objectives
-🎓 Empower students to discover suitable career paths.
-🧠 Provide intelligent and personalised career recommendations.
-💼 Connect qualified candidates with employment opportunities.
-📊 Identify professional skill gaps and development needs.
-🏛️ Help universities evaluate graduate employability.
-🏢 Support employers in discovering suitable talent.
-🌍 Promote accessible, inclusive and equitable career development.
-✨ 03. Platform Features
-🎓 A. Student Intelligence Portal
-Helping students understand their potential and prepare for the future.
+### THE FUTURE OF CAREER DEVELOPMENT
 
+**Education → Skills → Intelligence → Opportunity**
 
-Feature	Description
-👤 Student Profiles	Personal and academic information management
-📄 CV Management	Upload and manage professional documents
-🧠 Skills Assessment	Evaluate individual skills and capabilities
-🎯 Career Recommendations	Discover suitable career opportunities
-📊 Skill-Gap Analysis	Identify missing industry-relevant skills
-💼 Job Matching	Find employment opportunities based on suitability
-📚 Learning Pathways	Receive personalised development suggestions
-📈 Career Progress	Monitor professional development
-🏢 B. Employer Intelligence Portal
-Helping organisations identify and recruit suitable talent.
+\</div>
 
-🏢 Company registration and profile management.
-📢 Job vacancy creation and management.
-🔍 Candidate discovery and filtering.
-🎯 Intelligent candidate-job matching.
-📋 Application and recruitment management.
-⭐ Candidate shortlisting.
-📊 Employer demand insights.
-🧩 Required skills and qualification analysis.
-🏛️ C. University Intelligence Portal
-Connecting academic development with real-world industry needs.
+---
 
-🎓 University and department management.
-📚 Academic programme management.
-👨‍🎓 Student performance monitoring.
-📊 Graduate employability insights.
-🧩 Skills-gap reporting.
-🏢 Industry demand analysis.
-📈 Career-readiness assessment.
-🔗 Academic-to-industry alignment.
-🤖 D. Career Intelligence Engine
-The analytical brain behind the platform.
+## `01` · THE VISION
 
-The intelligence engine is designed to provide meaningful insights through multiple interconnected components.
+> Education tells you what someone has learned. Career Intelligence helps discover what they can become.
 
+Career Intelligence is a full-stack platform bridging the gap between academic education, professional skills, and the evolving world of work.
 
-Intelligence Component	Purpose
-🎯 Career Matching Engine	Matches student profiles with suitable career paths
-💼 Job Matching Engine	Evaluates compatibility between candidates and vacancies
-🧩 Skills Intelligence Engine	Identifies missing and existing professional skills
-📊 Labour Market Engine	Analyses industry requirements and employment trends
-📚 Learning Recommendation Engine	Suggests relevant skill-development pathways
-🤖 AI Guidance Engine	Provides conversational and personalised career guidance
-Our approach: Combine explainable scoring algorithms with AI-assisted guidance to make recommendations more transparent and useful.
+By transforming academic backgrounds, skills, career interests, and industry requirements into actionable insights, the platform helps people make informed career decisions while enabling organisations to identify, understand, and develop talent.
 
-♿ E. Accessibility & Inclusion
-Career Intelligence aims to make career development accessible to everyone.
+**More than a job portal. A connected intelligence ecosystem built around human potential.**
 
-⌨️ Keyboard navigation.
-🔊 Screen-reader compatibility.
-👁️ High-contrast display options.
-🔠 Adjustable text sizes.
-🎨 Clear and accessible interface design.
-🧏 Captions and text alternatives.
-♿ Assistive technology support.
-Accessibility target: WCAG 2.2 Level AA.
+---
 
-🛠️ 04. Technology Stack
-Built using modern technologies selected for scalability, maintainability and performance.
+## `02` · THE ECOSYSTEM
 
-🎨 Frontend Technologies
+\<table> \<tr> \<td width="33%" valign="top">
 
-Technology	Purpose
-⚛️ React	Component-based user interface
-📘 TypeScript	Type-safe frontend development
-⚡ Vite	Development and build tooling
-⚙️ Backend Technologies
+### ◈ STUDENT
 
-Technology	Purpose
-🐍 Python	Backend programming and intelligence logic
-🎸 Django	Backend application framework
-🔌 Django REST Framework	API development
-🗄️ Database & Development
+**Discover potential. Develop skills. Navigate careers.**
 
-Technology	Purpose
-🐬 MariaDB	Relational database management
-🌿 Git	Version control
-🐙 GitHub	Source code hosting and collaboration
-💻 VS Code / CLion	Development environments
-🏗️ 05. System Architecture
-Career Intelligence follows a modular frontend-backend architecture designed to support independent services and future expansion.
+- Career recommendations
+- Skills assessment
+- CV & document intelligence
+- Skills-gap analysis
+- Personalised learning pathways
+- Job compatibility
 
+\</td> \<td width="33%" valign="top">
 
-text
-                 🌍 CAREER INTELLIGENCE
-                           |
-          +----------------+----------------+
-          |                |                |
-     🎓 STUDENT       🏢 EMPLOYER       🏛️ UNIVERSITY
-       PORTAL           PORTAL             PORTAL
-          |                |                |
-          +----------------+----------------+
-                           |
-                  🎨 FRONTEND LAYER
-                 React + TypeScript
-                           |
-                      🔌 REST API
-                           |
-                  ⚙️ BACKEND LAYER
-                  Python + Django
-                           |
-          +----------------+----------------+
-          |                |                |
-     🧠 INTELLIGENCE   👤 USER SERVICES   📊 ANALYTICS
-        ENGINE             |                 |
-          +----------------+----------------+
-                           |
-                    🗄️ DATABASE
-                       MariaDB
-                           |
-                  🤖 AI GUIDANCE
-                       SERVICES
-🔄 Architecture Highlights
-Modular application design.
-RESTful API communication.
-Separation of frontend and backend responsibilities.
-Centralised database management.
-Independent intelligence components.
-Expandable integration architecture.
-📂 06. Project Structure
+### ◈ EMPLOYER
 
-text
+**Discover talent. Recruit intelligently.**
+
+- Vacancy management
+- Candidate discovery
+- Skills-based matching
+- Application management
+- Candidate shortlisting
+- Recruitment insights
+
+\</td> \<td width="33%" valign="top">
+
+### ◈ UNIVERSITY
+
+**Connect education with industry.**
+
+- Graduate employability
+- Academic programme insights
+- Skills-gap reporting
+- Career-readiness analysis
+- Industry alignment
+- Talent development
+
+\</td> \</tr> \</table>
+
+---
+
+## `03` · INTELLIGENCE ENGINE
+
+Career Intelligence transforms information into practical, explainable insights.
+
+| INTELLIGENCE               | FUNCTION                                                                    |
+| :------------------------- | :-------------------------------------------------------------------------- |
+| `01` Career Matching       | Identifies career paths aligned with a person's capabilities and interests. |
+| `02` Job Matching          | Evaluates compatibility between candidates and employment requirements.     |
+| `03` Skills Intelligence   | Identifies strengths, missing competencies, and development needs.          |
+| `04` Labour Market         | Connects careers and skills with industry demand.                           |
+| `05` Learning Intelligence | Recommends pathways for continuous professional development.                |
+| `06` AI Guidance           | Provides contextual, personalised career assistance.                        |
+
+\<p align="center">   \<strong>DETERMINISTIC ANALYSIS · AI-ASSISTED INTERPRETATION\</strong> \</p>
+
+The intelligence engine prioritises transparent, data-driven analysis. AI enhances explanations and guidance without replacing the underlying matching logic.
+
+---
+
+## `04` · SYSTEM ARCHITECTURE
+
+```mermaid
+flowchart TD
+    A["◈ CAREER INTELLIGENCE"] --> B["STUDENT"]
+    A --> C["EMPLOYER"]
+    A --> D["UNIVERSITY"]
+
+    B --> E["REACT + TYPESCRIPT"]
+    C --> E
+    D --> E
+
+    E --> F["REST API"]
+    F --> G["DJANGO + PYTHON"]
+
+    G --> H["CAREER INTELLIGENCE"]
+    G --> I["USER SERVICES"]
+    G --> J["ANALYTICS"]
+
+    H --> K["MARIADB"]
+    I --> K
+    J --> K
+
+    G --> L["AI GUIDANCE SERVICES"]
+```
+
+### ENGINEERING PRINCIPLES
+
+- Modular architecture
+- API-driven communication
+- Frontend/backend separation
+- Centralised data management
+- Explainable intelligence
+- Scalable application design
+
+---
+
+## `05` · TECHNOLOGY STACK
+
+\<div align="center">
+
+| LAYER    | TECHNOLOGY                      |
+| :------- | :------------------------------ |
+| FRONTEND | React · TypeScript · Vite       |
+| BACKEND  | Python · Django                 |
+| API      | Django REST Framework           |
+| DATABASE | MariaDB                         |
+| AI       | AI-assisted analysis & guidance |
+| TOOLING  | Git · GitHub · VS Code          |
+
+\</div>
+
+---
+
+## `06` · PROJECT STRUCTURE
+
+```text
 FINAL-CAREER-INTELLIGENCE/
 │
-├── 📁 careerintelligence-frontend/
-│   └── React + TypeScript + Vite
+├── careerintelligence-frontend/
+│   └── React · TypeScript · Vite
 │
-├── 📁 careerintelligence-backend/
-│   └── Django + Python
+├── careerintelligence-backend/
+│   └── Django · REST API · Intelligence Engine
 │
-├── 📁 .github/
-│   └── GitHub workflows
+├── .github/
+│   └── Workflows
 │
-├── 📄 CAREER_INTELLIGENCE_ARCHITECTURE_REPORT.md
-│
-└── 📄 README.md
-Individual directories contain their respective application modules and configuration files.
+├── CAREER_INTELLIGENCE_ARCHITECTURE_REPORT.md
+└── README.md
+```
 
-🚀 07. Installation & Setup
-Get the platform running on your local development environment.
+---
 
-📋 Prerequisites
-Before installation, ensure you have:
+## `07` · DEVELOPER QUICKSTART
 
-🐍 Python 3.10+
-🟢 Node.js and npm
-🐬 MariaDB Server
-🌿 Git
-💻 Visual Studio Code or another suitable IDE
-1️⃣ Clone the Repository
+\<details> \<summary>\<strong>▸ 01 — Prerequisites\</strong>\</summary>
 
-bash
+\<br/>
+
+Ensure the following tools are installed:
+
+| TOOL    | REQUIREMENT           |
+| :------ | :-------------------- |
+| Python  | 3.10+                 |
+| Node.js | LTS                   |
+| npm     | Included with Node.js |
+| MariaDB | Database server       |
+| Git     | Version control       |
+
+\</details>
+
+\<details> \<summary>\<strong>▸ 02 — Clone Repository\</strong>\</summary>
+
+\<br/>
+
+**TERMINAL · REPOSITORY SETUP**
+
+```bash
 git clone https://github.com/ojijotom/FINAL-CAREER-INTELLIGENCE.git
-
-bash
 cd FINAL-CAREER-INTELLIGENCE
-2️⃣ Configure the Backend
+```
 
-bash
+\</details>
+
+\<details> \<summary>\<strong>▸ 03 — Backend Installation\</strong>\</summary>
+
+\<br/>
+
+**TERMINAL · DJANGO ENVIRONMENT**
+
+```bash
 cd careerintelligence-backend
-Create a virtual environment:
-
-
-bash
 python -m venv venv
-Activate it on Windows:
-
-
-bash
 venv\Scripts\activate
-Install dependencies:
-
-
-bash
 pip install -r requirements.txt
-Run database migrations:
+```
 
+**CONFIGURATION**
 
-bash
+Configure your environment variables and database credentials before proceeding.
+
+**TERMINAL · DATABASE INITIALISATION**
+
+```bash
 python manage.py migrate
-Start the backend:
+```
 
+**TERMINAL · START BACKEND SERVER**
 
-bash
+```bash
 python manage.py runserver
-3️⃣ Configure the Frontend
-Open another terminal:
+```
 
+\</details>
 
-bash
+\<details> \<summary>\<strong>▸ 04 — Frontend Installation\</strong>\</summary>
+
+\<br/>
+
+Open a second terminal.
+
+**TERMINAL · FRONTEND ENVIRONMENT**
+
+```bash
 cd careerintelligence-frontend
-Install dependencies:
-
-
-bash
 npm install
-Start the development server:
+```
 
+**TERMINAL · START DEVELOPMENT SERVER**
 
-bash
+```bash
 npm run dev
-4️⃣ Database Setup
-Create the MariaDB database:
+```
 
+\</details>
 
-sql
-CREATE DATABASE career_intelligence;
-Configure your database credentials using the backend's environment configuration.
+---
 
-🔐 Security Reminder: Never upload database passwords, API keys or secret credentials to GitHub.
-Note: Follow the actual project configuration files for dependency versions, environment variables and database settings.
+## `08` · ACCESSIBILITY & INCLUSION
 
-🔄 08. How It Works
-The platform is designed around a connected career development journey.
+\<p align="center">   \<strong>TECHNOLOGY SHOULD CREATE OPPORTUNITY — NOT BARRIERS.\</strong> \</p>
 
+Accessibility is an integral part of the platform's design philosophy.
 
-text
-👤 USER REGISTRATION
-        |
-        ▼
-📝 PROFILE DEVELOPMENT
-        |
-        ▼
-🧠 SKILLS & CAREER ASSESSMENT
-        |
-        ▼
-🎯 CAREER RECOMMENDATIONS
-        |
-        ▼
-🧩 SKILL-GAP IDENTIFICATION
-        |
-        ▼
-📚 PERSONAL DEVELOPMENT PLAN
-        |
-        ▼
-💼 INTELLIGENT JOB MATCHING
-        |
-        ▼
-📊 CAREER PROGRESS & INSIGHTS
-🌈 09. What Makes Us Different?
+- Keyboard-accessible navigation
+- Screen-reader compatibility
+- Readable typography and contrast
+- Inclusive interaction patterns
+- Assistive technology support
+- Accessible user guidance
 
-Traditional Career Platforms	Career Intelligence
-🔎 Basic job searching	🎯 Intelligent job matching
-📄 CV-focused recruitment	🧠 Skills-based assessment
-❓ Limited career guidance	🤖 Personalised career intelligence
-📉 Little skills analysis	🧩 Detailed skill-gap identification
-👤 Individual-focused systems	🌍 Connected multi-user ecosystem
-🏢 Employer-focused recruitment	🎓 Student, employer and university integration
-🔮 10. Future Enhancements
-Our vision extends beyond conventional career development.
+**Accessibility target · WCAG 2.2 Level AA**
 
-Planned enhancements include:
+---
 
-🤖 Advanced AI career counselling.
-📄 Intelligent CV analysis and document processing.
-🌐 External job-platform integration.
-🏅 Digital skills verification and credentials.
-📊 Advanced labour-market analytics.
-📱 Mobile application development.
-🎓 Expanded academic reporting.
-🧠 More advanced personalised learning recommendations.
-♿ Enhanced accessibility features.
-🤝 11. Contributing
-We welcome collaboration from authorised contributors who want to improve the platform.
+## `09` · THE ROAD AHEAD
 
-Contribution Workflow
-🍴 Fork or clone the repository, where authorised.
-🌿 Create a feature branch.
-💻 Implement your changes.
-🧪 Test your implementation.
-📦 Commit your changes.
-🚀 Push your branch.
-🔍 Submit a pull request for review.
-Example:
+The platform is evolving toward a more connected and intelligent employment ecosystem.
 
+| DIRECTION                | OBJECTIVE                                                     |
+| :----------------------- | :------------------------------------------------------------ |
+| Advanced Career Guidance | Deeper personal career intelligence                           |
+| Document Intelligence    | Automated extraction of academic and professional information |
+| Employment Integrations  | Broader access to employment opportunities                    |
+| Digital Credentials      | Improved verification of skills and qualifications            |
+| Labour Analytics         | Better understanding of workforce demand                      |
+| Adaptive Learning        | More personalised skill-development pathways                  |
+| Inclusive Technology     | Continuously improving accessibility                          |
+| Mobile Experiences       | Expanding access across devices                               |
 
-bash
-git checkout -b feature/new-feature
+---
 
+## `10` · CONTRIBUTING
+
+Contributions, ideas, and constructive feedback are welcome.
+
+**TERMINAL · CONTRIBUTION WORKFLOW**
+
+```bash
+git checkout -b feature/your-feature
 git add .
+git commit -m "Add: your feature"
+git push origin feature/your-feature
+```
 
-git commit -m "Add new feature"
+Submit a pull request to contribute.
 
-git push origin feature/new-feature
-📚 12. Documentation
-For detailed technical information, architecture decisions and system design, consult:
+---
 
-📖 Career Intelligence Architecture Report
+## `11` · DOCUMENTATION
 
-👨‍💻 13. Project Information
+\<blockquote>
 
-Category	Details
-🚀 Project	Career Intelligence Platform
-🏷️ Repository	FINAL-CAREER-INTELLIGENCE
-👤 Repository Owner	ojijotom
-🌐 Application Type	Full-Stack Web Application
-🎨 Frontend	React + TypeScript + Vite
-⚙️ Backend	Python + Django REST Framework
-🗄️ Database	MariaDB
-🧠 Core Focus	Career Intelligence & Employment Matching
-📄 14. License
-Unless a separate licence is provided in this repository, all rights are reserved by the project owner. Permission should be obtained before redistributing or reusing project materials.
+📖 **System Architecture & Technical Documentation**
 
-<p align="center">
-<img src="https://img.shields.io/badge/BUILT%20WITH-💙%20INNOVATION-6366F1?style=for-the-badge" />
-</p>
+Detailed architectural decisions, system design, and technical documentation are available below.
 
-<h2 align="center">🌍 THE FUTURE OF CAREER DEVELOPMENT STARTS HERE.</h2>
+\</blockquote>
 
-<p align="center">
-<b>Empowering Talent. Connecting Education. Transforming Careers.</b>
-</p>
+[→ Career Intelligence Architecture Report](CAREER_INTELLIGENCE_ARCHITECTURE_REPORT.md)
 
-<p align="center">
-⭐ If you believe in smarter career development, support the vision!
-</p>
+---
 
-<p align="center">
-<a href="https://github.com/ojijotom/FINAL-CAREER-INTELLIGENCE">🔗 Explore the Repository</a>
-</p>
+\<div align="center">
 
-<!-- AUTO-UPDATE-START -->
-## Project Automation
+\<br/>
 
-Last automated update: 2026-11-29 13:40 UTC
+# ◈ CAREER INTELLIGENCE
 
-This section is maintained automatically by GitHub Actions.
-<!-- AUTO-UPDATE-END -->
+\<sub>Intelligence that sees potential. Technology that creates opportunity.\</sub>
+
+\<br/>\<br/>
+
+**THE FUTURE OF CAREER DEVELOPMENT STARTS HERE.**
+
+\<br/>
+
+\<a href="[https://github.com/ojijotom/FINAL-CAREER-INTELLIGENCE](https://github.com/ojijotom/FINAL-CAREER-INTELLIGENCE)"> \<strong>EXPLORE THE PROJECT ↗\</strong> \</a>
+
+\<br/>\<br/>
+
+\<sub>Built with purpose. Designed for opportunity. Driven by intelligence.\</sub>
+
+\</div>
