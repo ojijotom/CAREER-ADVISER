@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import "./PWAInstallButton.css";
 
 interface InstallPromptEvent extends Event {
@@ -12,11 +12,11 @@ interface InstallPromptEvent extends Event {
 export default function PWAInstallButton() {
   const [installPrompt, setInstallPrompt] =
     useState<InstallPromptEvent | null>(null);
-
   const [installed, setInstalled] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    // Detect whether the app is already running in installed mode.
     const standalone = window.matchMedia(
       "(display-mode: standalone)"
     ).matches;
@@ -30,77 +30,99 @@ export default function PWAInstallButton() {
       setInstalled(true);
     }
 
-    // Listen for the browser's installation prompt.
     const handleInstallPrompt = (event: Event) => {
       event.preventDefault();
 
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
+
       setInstallPrompt(event as InstallPromptEvent);
+      setVisible(true);
+
+      timerRef.current = setTimeout(() => {
+        setVisible(false);
+      }, 60_000);
     };
 
-    // Listen for successful installation.
     const handleAppInstalled = () => {
       setInstalled(true);
+      setVisible(false);
       setInstallPrompt(null);
+
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
     };
 
-    window.addEventListener(
-      "beforeinstallprompt",
-      handleInstallPrompt
-    );
-
-    window.addEventListener(
-      "appinstalled",
-      handleAppInstalled
-    );
+    window.addEventListener("beforeinstallprompt", handleInstallPrompt);
+    window.addEventListener("appinstalled", handleAppInstalled);
 
     return () => {
-      window.removeEventListener(
-        "beforeinstallprompt",
-        handleInstallPrompt
-      );
+      window.removeEventListener("beforeinstallprompt", handleInstallPrompt);
+      window.removeEventListener("appinstalled", handleAppInstalled);
 
-      window.removeEventListener(
-        "appinstalled",
-        handleAppInstalled
-      );
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
     };
   }, []);
 
-  const handleInstall = async () => {
-    if (!installPrompt) {
-      alert(
-        "To install Career Intelligence, open your browser menu and select 'Install app' or 'Add to Home Screen', if available."
-      );
-      return;
+  const dismissPrompt = () => {
+    setVisible(false);
+
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
     }
-
-    await installPrompt.prompt();
-
-    const choice = await installPrompt.userChoice;
-
-    if (choice.outcome === "accepted") {
-      setInstalled(true);
-    }
-
-    setInstallPrompt(null);
   };
 
-  if (installed) {
+  const handleInstall = async () => {
+    if (!installPrompt) return;
+
+    try {
+      await installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+
+      if (choice.outcome === "accepted") {
+        setInstalled(true);
+      }
+    } finally {
+      setVisible(false);
+      setInstallPrompt(null);
+
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
+    }
+  };
+
+  if (installed || !visible || !installPrompt) {
     return null;
   }
 
   return (
-    <button
-      type="button"
-      className="pwa-install-button"
-      onClick={handleInstall}
-      aria-label="Install Career Intelligence application"
-    >
-      <span className="pwa-install-icon" aria-hidden="true">
-        ↓
-      </span>
+    <div className="pwa-install-prompt" role="region" aria-label="Install application">
+      <button
+        type="button"
+        className="pwa-install-dismiss"
+        onClick={dismissPrompt}
+        aria-label="Dismiss install prompt"
+        title="Dismiss"
+      >
+        {"\u00D7"}
+      </button>
 
-      <span>Install Career Intelligence</span>
-    </button>
+      <button
+        type="button"
+        className="pwa-install-button"
+        onClick={handleInstall}
+        aria-label="Install Career Intelligence application"
+      >
+        <span className="pwa-install-icon" aria-hidden="true">
+          {"\u2193"}
+        </span>
+        <span>Install Career Intelligence</span>
+      </button>
+    </div>
   );
 }

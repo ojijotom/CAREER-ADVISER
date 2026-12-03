@@ -191,6 +191,7 @@ export default function Register() {
           <button
             type="button"
             key={option.value}
+              data-voice-role={option.value}
             className={`role-card ${role === option.value ? "selected" : ""}`}
             onClick={() => {
               setRole(option.value);

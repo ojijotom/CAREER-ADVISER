@@ -1,4 +1,4 @@
-﻿import AccessibilityToolbar from "./components/AccessibilityToolbar";
+import AccessibilityToolbar from "./components/AccessibilityToolbar";
 import PWAInstallButton from "./components/PWAInstallButton";
 import { Navigate, Route, Routes } from "react-router-dom";
 import AuthLayout from "./layouts/AuthLayout";
@@ -41,6 +41,7 @@ import TranscriptUpload from "./pages/student/TranscriptUpload";
 import UniversityDashboard from "./pages/university/Dashboard";
 import SkillDiscovery from "./pages/university/SkillDiscovery";
 import UniversityStudents from "./pages/university/Students";
+import UniversitySettings from "./pages/university/UniversitySettings";
 
 export default function App() {
   return (
@@ -106,6 +107,7 @@ export default function App() {
           <Route path="dashboard" element={<UniversityDashboard />} />
           <Route path="students" element={<UniversityStudents />} />
           <Route path="skill-discovery" element={<SkillDiscovery />} />
+          <Route path="settings" element={<UniversitySettings />} />
         </Route>
       </Route>
 
@@ -115,5 +117,3 @@ export default function App() {
     </>
   );
 }
-
-

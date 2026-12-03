@@ -76,3 +76,47 @@
     transform: none;
   }
 }
+
+/* Temporary install prompt: positioned above the accessibility toolbar */
+.pwa-install-prompt {
+  position: fixed;
+  right: 22px;
+  bottom: 94px;
+  z-index: 9990;
+}
+
+.pwa-install-button {
+  position: static;
+}
+
+.pwa-install-dismiss {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: #b42318;
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.pwa-install-dismiss:focus-visible {
+  outline: 3px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .pwa-install-prompt {
+    right: 14px;
+    bottom: 82px;
+  }
+}

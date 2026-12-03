@@ -1,0 +1,39 @@
+﻿# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python generated files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+venv/
+myvenv/
+.venv/
+
+# Node dependencies and build output
+node_modules/
+dist/
+.vite/
+coverage/
+
+# Local backups and temporary files
+*.bak
+*.backup
+*.tmp
+*.log
+*.sql
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Database configuration backups
+*.pre_database_cleanup

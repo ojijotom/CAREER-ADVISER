@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useToast } from "../../components/ToastProvider";
+import AccessibilityDisplaySettings from "../../components/AccessibilityDisplaySettings";
 
 type Preferences = {
   recommendationExplanations: boolean;
@@ -116,6 +117,7 @@ export default function Settings() {
           Restore default settings
         </button>
       </div>
+      <AccessibilityDisplaySettings />
     </div>
   );
 }

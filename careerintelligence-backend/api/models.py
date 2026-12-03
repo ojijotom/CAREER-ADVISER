@@ -656,3 +656,131 @@ class SkillDiscoveryOccurrence(models.Model):
         return f"{self.discovery.name} - document {self.document_id}"
 
 
+
+# ============================================================
+# EMAIL OTP VERIFICATION
+# ============================================================
+
+class EmailVerification(models.Model):
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="email_verification",
+    )
+    is_verified = models.BooleanField(default=False)
+    otp_hash = models.CharField(max_length=128, blank=True)
+    otp_expires_at = models.DateTimeField(null=True, blank=True)
+    otp_sent_at = models.DateTimeField(null=True, blank=True)
+    otp_attempts = models.PositiveSmallIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"Email verification for {self.user.email}"
+
+
+# ============================================================
+# CENTRAL ADMINISTRATION, OWNERSHIP AND AUDIT
+# ============================================================
+
+class AdministratorProfile(models.Model):
+    class Role(models.TextChoices):
+        OWNER = "owner", "System Owner"
+        SUPER_ADMIN = "super_admin", "Super Administrator"
+        UNIVERSITY_ADMIN = "university_admin", "University Administrator"
+        CAREER_ADMIN = "career_admin", "Career Administrator"
+        EMPLOYER_ADMIN = "employer_admin", "Employer Administrator"
+        SUPPORT_ADMIN = "support_admin", "Support Administrator"
+        AUDITOR = "auditor", "Auditor"
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="administrator_profile",
+    )
+    role = models.CharField(
+        max_length=30,
+        choices=Role.choices,
+    )
+    is_active = models.BooleanField(default=True)
+    appointed_by = models.ForeignKey(
+        "self",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="appointed_administrators",
+    )
+    appointed_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["user__username"]
+        permissions = [
+            ("manage_administrators", "Can appoint and manage administrators"),
+            ("transfer_system_ownership", "Can transfer system ownership"),
+            ("review_skill_catalogue", "Can review the central skill catalogue"),
+            ("manage_universities", "Can manage university accounts"),
+            ("manage_careers", "Can manage careers and skill requirements"),
+            ("manage_employers", "Can manage employer accounts"),
+            ("manage_support", "Can manage support requests"),
+            ("view_administration_audit", "Can view administration audit records"),
+        ]
+
+    def __str__(self):
+        return f"{self.user.username} ({self.get_role_display()})"
+
+
+class SystemAdministration(models.Model):
+    # The primary key ensures only one primary ownership record exists.
+    key = models.CharField(
+        max_length=20,
+        primary_key=True,
+        default="primary",
+        editable=False,
+    )
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name="owned_systems",
+    )
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def save(self, *args, **kwargs):
+        # Always use the one permitted ownership-record key.
+        self.key = "primary"
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f"System ownership: {self.owner.username}"
+
+
+class AdministratorAuditLog(models.Model):
+    actor = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="administrator_audit_actions",
+    )
+    action = models.CharField(max_length=100)
+    target_type = models.CharField(max_length=100, blank=True)
+    target_id = models.CharField(max_length=100, blank=True)
+    details = models.JSONField(default=dict, blank=True)
+    ip_address = models.GenericIPAddressField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Administrator audit record"
+        verbose_name_plural = "Administrator audit records"
+
+    def save(self, *args, **kwargs):
+        if self.pk and type(self).objects.filter(pk=self.pk).exists():
+            raise ValueError("Administrator audit records cannot be modified.")
+        super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        raise ValueError("Administrator audit records cannot be deleted.")
+
+    def __str__(self):
+        return f"{self.action} - {self.created_at}"

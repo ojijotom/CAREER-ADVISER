@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import AccessibilityDisplaySettings from "../../components/AccessibilityDisplaySettings";
 
 const STORAGE_KEY = "career_intelligence_employer_preferences";
 
@@ -91,6 +92,7 @@ export default function EmployerSettings() {
           Restore defaults
         </button>
       </section>
+      <AccessibilityDisplaySettings />
     </div>
   );
 }

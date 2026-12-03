@@ -1,4 +1,4 @@
-
+﻿
 .accessibility-toolbar {
   position: fixed;
   right: 22px;
@@ -321,4 +321,33 @@ html.a11y-reduced-motion *::after {
 
 .accessibility-mic-trigger:hover {
   background: #166534;
+}
+
+/* Floating accessibility control visibility */
+.accessibility-control-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.accessibility-dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border: 1px solid #cbd5e1;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #172033;
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+.accessibility-dismiss:hover {
+  background: #e2e8f0;
 }

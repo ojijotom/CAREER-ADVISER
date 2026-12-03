@@ -1,4 +1,6 @@
-﻿
+
+import phonenumbers
+
 from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
 from django.db import transaction
@@ -10,6 +12,7 @@ from .models import (
     StudentProfile,
     EmployerProfile,
     UniversityProfile,
+    EmailVerification,
 )
 
 User = get_user_model()
@@ -79,6 +82,29 @@ class RegisterSerializer(serializers.Serializer):
         allow_null=True,
         min_value=1,
     )
+    def validate_phone_number(self, value):
+        value = (value or "").strip()
+
+        if not value:
+            return ""
+
+        try:
+            parsed_number = phonenumbers.parse(value, "KE")
+        except phonenumbers.NumberParseException:
+            raise serializers.ValidationError(
+                "Enter a valid phone number, for example 0712345678."
+            )
+
+        if not phonenumbers.is_valid_number(parsed_number):
+            raise serializers.ValidationError(
+                "Enter a valid phone number."
+            )
+
+        return phonenumbers.format_number(
+            parsed_number,
+            phonenumbers.PhoneNumberFormat.E164,
+        )
+
     def validate_username(self, value):
         value = value.strip()
 
@@ -196,7 +222,11 @@ class RegisterSerializer(serializers.Serializer):
                 institution_name=institution_name.strip(),
             )
 
+        EmailVerification.objects.create(user=user)
+
         return user
+
+
 class EmailOrUsernameTokenObtainPairSerializer(
     TokenObtainPairSerializer
 ):
@@ -219,6 +249,16 @@ class EmailOrUsernameTokenObtainPairSerializer(
                 )
 
         data = super().validate(attrs)
+
+        try:
+            email_verification = self.user.email_verification
+        except EmailVerification.DoesNotExist:
+            email_verification = None
+
+        if email_verification and not email_verification.is_verified:
+            raise AuthenticationFailed(
+                "Please verify your email address before signing in."
+            )
 
         profile = getattr(self.user, "career_profile", None)
 

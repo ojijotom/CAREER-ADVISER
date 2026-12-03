@@ -2,6 +2,14 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import "./AccessibilityToolbar.css";
+import VoiceControl from "./VoiceControl";
+import { applyPreferredVoice } from "./voice/speechVoice";
+import {
+  ACCESSIBILITY_DISPLAY_EVENT,
+  loadAccessibilityDisplayPreferences,
+  saveAccessibilityDisplayPreferences,
+  type AccessibilityDisplayPreferences,
+} from "../utils/accessibilityDisplayPreferences";
 
 interface RecognitionAlternative {
   transcript: string;
@@ -35,18 +43,77 @@ interface VoiceWindow extends Window {
   webkitSpeechRecognition?: new () => VoiceRecognition;
 }
 
+interface AccessibilityPreferences {
+  textSize: number;
+  highContrast: boolean;
+  readableFont: boolean;
+  reducedMotion: boolean;
+  pointToRead: boolean;
+}
+
+const ACCESSIBILITY_PREFERENCE_KEY = "career_intelligence_accessibility";
+
+function loadAccessibilityPreferences(): AccessibilityPreferences {
+  const defaults: AccessibilityPreferences = {
+    textSize: 100,
+    highContrast: false,
+    readableFont: false,
+    reducedMotion: false,
+    pointToRead: false,
+  };
+
+  try {
+    const raw = localStorage.getItem(ACCESSIBILITY_PREFERENCE_KEY);
+    if (!raw) return defaults;
+
+    const saved = JSON.parse(raw) as Partial<AccessibilityPreferences>;
+
+    return {
+      textSize: typeof saved.textSize === "number"
+        ? Math.min(150, Math.max(80, saved.textSize))
+        : defaults.textSize,
+      highContrast: typeof saved.highContrast === "boolean"
+        ? saved.highContrast : defaults.highContrast,
+      readableFont: typeof saved.readableFont === "boolean"
+        ? saved.readableFont : defaults.readableFont,
+      reducedMotion: typeof saved.reducedMotion === "boolean"
+        ? saved.reducedMotion : defaults.reducedMotion,
+      pointToRead: typeof saved.pointToRead === "boolean"
+        ? saved.pointToRead : defaults.pointToRead,
+    };
+  } catch {
+    return defaults;
+  }
+}
 export default function AccessibilityToolbar() {
   const navigate = useNavigate();
   const location = useLocation();
 
   const [open, setOpen] = useState(false);
-  const [textSize, setTextSize] = useState(100);
-  const [highContrast, setHighContrast] = useState(false);
-  const [readableFont, setReadableFont] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [displayPreferences, setDisplayPreferences] =
+    useState<AccessibilityDisplayPreferences>(
+      loadAccessibilityDisplayPreferences
+    );
+
+  useEffect(() => {
+    const handleDisplayPreferenceChange = (event: Event) => {
+      const detail =
+        (event as CustomEvent<AccessibilityDisplayPreferences>).detail;
+      if (detail) setDisplayPreferences(detail);
+    };
+
+    window.addEventListener(ACCESSIBILITY_DISPLAY_EVENT, handleDisplayPreferenceChange);
+    return () => {
+      window.removeEventListener(ACCESSIBILITY_DISPLAY_EVENT, handleDisplayPreferenceChange);
+    };
+  }, []);
+  const [textSize, setTextSize] = useState(() => loadAccessibilityPreferences().textSize);
+  const [highContrast, setHighContrast] = useState(() => loadAccessibilityPreferences().highContrast);
+  const [readableFont, setReadableFont] = useState(() => loadAccessibilityPreferences().readableFont);
+  const [reducedMotion, setReducedMotion] = useState(() => loadAccessibilityPreferences().reducedMotion);
   const [speaking, setSpeaking] = useState(false);
   const [listening, setListening] = useState(false);
-  const [pointToRead, setPointToRead] = useState(false);
+  const [pointToRead, setPointToRead] = useState(() => loadAccessibilityPreferences().pointToRead);
   const [message, setMessage] = useState("");
 
   const recognitionRef = useRef<VoiceRecognition | null>(null);
@@ -62,7 +129,7 @@ export default function AccessibilityToolbar() {
     root.classList.toggle("a11y-readable-font", readableFont);
     root.classList.toggle("a11y-reduced-motion", reducedMotion);
 
-    return () => {
+  return () => {
       root.style.fontSize = "";
       root.classList.remove(
         "a11y-high-contrast",
@@ -71,6 +138,36 @@ export default function AccessibilityToolbar() {
       );
     };
   }, [textSize, highContrast, readableFont, reducedMotion]);
+
+  // Allow voice commands to control accessibility settings.
+  useEffect(() => {
+    const handleVoiceAccessibility = (event: Event) => {
+      const action = (event as CustomEvent<{ action?: string }>).detail?.action;
+
+      switch (action) {
+        case "open": setOpen(true); break;
+        case "close": setOpen(false); break;
+        case "high-contrast-on": setHighContrast(true); break;
+        case "high-contrast-off": setHighContrast(false); break;
+        case "readable-font-on": setReadableFont(true); break;
+        case "readable-font-off": setReadableFont(false); break;
+        case "reduced-motion-on": setReducedMotion(true); break;
+        case "reduced-motion-off": setReducedMotion(false); break;
+        case "text-increase": setTextSize(size => Math.min(size + 10, 150)); break;
+        case "text-decrease": setTextSize(size => Math.max(size - 10, 80)); break;
+        case "point-read-on": setPointToRead(true); break;
+        case "point-read-off": setPointToRead(false); break;
+        case "read-page": readPage(); break;
+        case "stop-reading": stopReading(); break;
+        case "pause-reading": pauseReading(); break;
+        case "resume-reading": resumeReading(); break;
+        case "reset": resetSettings(); break;
+      }
+    };
+
+    window.addEventListener("career-a11y-command", handleVoiceAccessibility);
+    return () => window.removeEventListener("career-a11y-command", handleVoiceAccessibility);
+  }, []);
 
   // Read text aloud.
   const speakText = (text: string, status = "Reading text.") => {
@@ -87,6 +184,7 @@ export default function AccessibilityToolbar() {
     const speech = new SpeechSynthesisUtterance(cleanText);
     speech.lang = "en-KE";
     speech.rate = 0.9;
+    applyPreferredVoice(speech);
 
     speech.onstart = () => {
       setSpeaking(true);
@@ -210,7 +308,7 @@ export default function AccessibilityToolbar() {
     document.addEventListener("focusin", handleFocus);
     document.addEventListener("mouseout", handlePointerLeave);
 
-    return () => {
+  return () => {
       document.removeEventListener("mouseover", handlePointerMove);
       document.removeEventListener("click", handleClick);
       document.removeEventListener("focusin", handleFocus);
@@ -235,7 +333,7 @@ export default function AccessibilityToolbar() {
       }
     }, 500);
 
-    return () => clearTimeout(timer);
+  return () => clearTimeout(timer);
   }, [location.pathname, listening]);
 
   // Open a visible link by its displayed text.
@@ -251,7 +349,7 @@ export default function AccessibilityToolbar() {
     const match = links.find((link) => {
       const name = (link.textContent || "").trim().toLowerCase();
 
-      return (
+  return (
         name === requestedName ||
         name.includes(requestedName)
       );
@@ -644,7 +742,7 @@ export default function AccessibilityToolbar() {
 
   // Clean up when the component is removed.
   useEffect(() => {
-    return () => {
+  return () => {
       window.speechSynthesis?.cancel();
       recognitionRef.current?.stop();
 
@@ -654,6 +752,23 @@ export default function AccessibilityToolbar() {
     };
   }, []);
 
+  // Save accessibility preferences between visits and page refreshes.
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        ACCESSIBILITY_PREFERENCE_KEY,
+        JSON.stringify({
+          textSize,
+          highContrast,
+          readableFont,
+          reducedMotion,
+          pointToRead,
+        })
+      );
+    } catch {
+      setMessage("Accessibility preferences could not be saved in this browser.");
+    }
+  }, [textSize, highContrast, readableFont, reducedMotion, pointToRead]);
   const resetSettings = () => {
     stopReading();
     stopVoiceNavigation();
@@ -669,41 +784,56 @@ export default function AccessibilityToolbar() {
 
   return (
     <div className="accessibility-toolbar">
-      {/* Always-visible microphone button */}
-      <button
-        type="button"
-        className="accessibility-trigger accessibility-mic-trigger"
-        aria-label={
-          listening ? "Stop voice control" : "Start voice control"
-        }
-        aria-pressed={listening}
-        onClick={
-          listening
-            ? stopVoiceNavigation
-            : startVoiceNavigation
-        }
-      >
-        <span aria-hidden="true">{listening ? "⏹️" : "🎙️"}</span>
-        <span className="accessibility-trigger-label">
-          {listening ? "Stop voice" : "Voice control"}
-        </span>
-      </button>
+      {/* Advanced voice accessibility controller */}
+      <VoiceControl
+        showButton={displayPreferences.showMicrophone}
+        onHideButton={() => {
+          const updated = {
+            ...displayPreferences,
+            showMicrophone: false,
+          };
+          setDisplayPreferences(updated);
+          saveAccessibilityDisplayPreferences(updated);
+        }}
+      />
 
-      {/* Accessibility panel button */}
-      <button
-        type="button"
-        className="accessibility-trigger"
-        aria-label="Open accessibility settings"
-        aria-expanded={open}
-        aria-controls="accessibility-panel"
-        onClick={() => setOpen((current) => !current)}
-      >
-        <span aria-hidden="true">♿</span>
-        <span className="accessibility-trigger-label">
-          Accessibility
-        </span>
-      </button>
 
+
+      {displayPreferences.showAccessibility && (
+        <div className="accessibility-control-row">
+          <button
+            type="button"
+            className="accessibility-trigger"
+            aria-label="Open accessibility settings"
+            aria-expanded={open}
+            aria-controls="accessibility-panel"
+            onClick={() => setOpen((current) => !current)}
+          >
+            <span aria-hidden="true">{"\u267F"}</span>
+            <span className="accessibility-trigger-label">
+              Accessibility
+            </span>
+          </button>
+
+          <button
+            type="button"
+            className="accessibility-dismiss"
+            aria-label="Hide accessibility button"
+            title="Hide accessibility button"
+            onClick={() => {
+              setOpen(false);
+              const updated = {
+                ...displayPreferences,
+                showAccessibility: false,
+              };
+              setDisplayPreferences(updated);
+              saveAccessibilityDisplayPreferences(updated);
+            }}
+          >
+            {"\u00D7"}
+          </button>
+        </div>
+      )}
       {open && (
         <section
           id="accessibility-panel"
@@ -718,7 +848,7 @@ export default function AccessibilityToolbar() {
               onClick={() => setOpen(false)}
               aria-label="Close accessibility settings"
             >
-              ×
+              {"\u00D7"}
             </button>
           </div>
 

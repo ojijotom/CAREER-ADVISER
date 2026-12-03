@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Outlet, Link, NavLink, useNavigate } from "react-router-dom";
-import { LayoutDashboard, Users, GraduationCap, LogOut, Menu, X } from "lucide-react";
+import { LayoutDashboard, Users, GraduationCap, Settings, LogOut, Menu, X } from "lucide-react";
 
 import { useAuth } from "../auth/AuthContext";
 
@@ -8,6 +8,7 @@ const links = [
   { to: "/university/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/university/students", label: "Students", icon: Users },
   { to: "/university/skill-discovery", label: "Skill Discovery", icon: GraduationCap },
+  { to: "/university/settings", label: "Settings", icon: Settings },
 ];
 
 export default function UniversityLayout() {

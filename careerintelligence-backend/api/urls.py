@@ -1,4 +1,4 @@
-﻿from django.urls import path
+from django.urls import path
 
 from .auth_serializers import EmailOrUsernameTokenObtainPairSerializer
 from rest_framework_simplejwt.views import (
@@ -7,6 +7,7 @@ from rest_framework_simplejwt.views import (
 )
 
 from . import views
+from . import administrator_views
 from .career_guidance import StudentCareerGuidanceView
 
 
@@ -157,7 +158,39 @@ urlpatterns = [
         "university/analytics/",
         views.UniversityAnalyticsView.as_view(),
         name="university_analytics",
-    ),]
+    ),
+    path(
+        "administration/administrators/",
+        administrator_views.AdministratorListCreateView.as_view(),
+        name="administrator_list_create",
+    ),
+    path(
+        "administration/administrators/<int:user_id>/deactivate/",
+        administrator_views.AdministratorDeactivateView.as_view(),
+        name="administrator_deactivate",
+    ),
+    path(
+        "administration/audit/",
+        administrator_views.AdministratorAuditListView.as_view(),
+        name="administrator_audit",
+    ),
+
+    path(
+        "administration/administrators/<int:user_id>/role/",
+        administrator_views.AdministratorRoleChangeView.as_view(),
+        name="administrator_role_change",
+    ),
+    path(
+        "administration/administrators/<int:user_id>/reactivate/",
+        administrator_views.AdministratorReactivateView.as_view(),
+        name="administrator_reactivate",
+    ),
+    path(
+        "administration/ownership/transfer/",
+        administrator_views.SystemOwnershipTransferView.as_view(),
+        name="system_ownership_transfer",
+    ),
+]
 
 
 

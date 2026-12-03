@@ -274,6 +274,11 @@ class AuthenticationAPITests(TestCase):
     def test_login_returns_tokens(self):
         self.register_user()
 
+        user = User.objects.get(username="teststudent")
+        verification = user.email_verification
+        verification.is_verified = True
+        verification.save(update_fields=["is_verified"])
+
         response = self.client.post(
             self.login_url,
             {
@@ -290,6 +295,23 @@ class AuthenticationAPITests(TestCase):
 
         self.assertIn("access", response.data)
         self.assertIn("refresh", response.data)
+
+    def test_login_rejects_unverified_email(self):
+        self.register_user()
+
+        response = self.client.post(
+            self.login_url,
+            {
+                "username": "teststudent",
+                "password": self.password,
+            },
+            format="json",
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_401_UNAUTHORIZED,
+        )
 
     def test_authenticated_user_can_access_profile(self):
         registration = self.register_user()
@@ -2349,3 +2371,454 @@ class UniversityAnalyticsEndpointTests(TestCase):
         )
         self.assertEqual(response.data["students_by_programme"], [])
 
+
+
+class AdministratorPermissionSecurityTests(TestCase):
+    def setUp(self):
+        from django.contrib.auth import get_user_model
+        from api.models import AdministratorProfile
+
+        self.User = get_user_model()
+        self.AdministratorProfile = AdministratorProfile
+
+    def check_permission(self, permission_class, user):
+        request = SimpleNamespace(user=user)
+        return permission_class().has_permission(request, None)
+
+    def test_superuser_auditor_does_not_automatically_get_permissions(self):
+        from api.permissions import CanManageCareers
+
+        user = self.User.objects.create_superuser(
+            username="auditor_superuser",
+            email="auditor@example.com",
+            password="TestPassword@2026",
+        )
+        self.AdministratorProfile.objects.create(
+            user=user,
+            role=self.AdministratorProfile.Role.AUDITOR,
+        )
+
+        self.assertFalse(self.check_permission(CanManageCareers, user))
+
+    def test_explicit_permission_grants_access(self):
+        from django.contrib.auth.models import Permission
+        from api.permissions import CanManageCareers
+
+        user = self.User.objects.create_user(
+            username="career_admin_test",
+            password="TestPassword@2026",
+        )
+        self.AdministratorProfile.objects.create(
+            user=user,
+            role=self.AdministratorProfile.Role.CAREER_ADMIN,
+        )
+        permission = Permission.objects.get(
+            content_type__app_label="api",
+            codename="manage_careers",
+        )
+        user.user_permissions.add(permission)
+
+        self.assertTrue(self.check_permission(CanManageCareers, user))
+
+    def test_inactive_administrator_is_denied(self):
+        from django.contrib.auth.models import Permission
+        from api.permissions import CanManageCareers
+
+        user = self.User.objects.create_user(
+            username="inactive_career_admin",
+            password="TestPassword@2026",
+        )
+        profile = self.AdministratorProfile.objects.create(
+            user=user,
+            role=self.AdministratorProfile.Role.CAREER_ADMIN,
+            is_active=False,
+        )
+        permission = Permission.objects.get(
+            content_type__app_label="api",
+            codename="manage_careers",
+        )
+        user.user_permissions.add(permission)
+
+        self.assertFalse(self.check_permission(CanManageCareers, user))
+
+    def test_verified_system_owner_has_full_administrator_access(self):
+        from api.models import SystemAdministration
+        from api.permissions import CanManageCareers, CanManageAdministrators
+
+        user = self.User.objects.create_user(
+            username="system_owner_test",
+            password="TestPassword@2026",
+        )
+        self.AdministratorProfile.objects.create(
+            user=user,
+            role=self.AdministratorProfile.Role.OWNER,
+        )
+        SystemAdministration.objects.create(owner=user)
+
+        self.assertTrue(self.check_permission(CanManageCareers, user))
+        self.assertTrue(self.check_permission(CanManageAdministrators, user))
+
+
+class AdministratorServiceWorkflowTests(TestCase):
+    def setUp(self):
+        from django.contrib.auth import get_user_model
+        from api.models import AdministratorProfile, SystemAdministration
+
+        self.User = get_user_model()
+        self.AdministratorProfile = AdministratorProfile
+        self.SystemAdministration = SystemAdministration
+
+        self.owner = self.User.objects.create_user(
+            username="workflow_owner",
+            password="TestPassword@2026",
+        )
+        self.AdministratorProfile.objects.create(
+            user=self.owner,
+            role=AdministratorProfile.Role.OWNER,
+        )
+        self.SystemAdministration.objects.create(owner=self.owner)
+
+    def test_owner_can_appoint_career_administrator(self):
+        from api.administrator_services import appoint_administrator
+        from django.contrib.auth.models import Group
+
+        user = self.User.objects.create_user(
+            username="appointed_career_admin",
+            password="TestPassword@2026",
+        )
+
+        profile = appoint_administrator(
+            actor=self.owner,
+            user=user,
+            role=self.AdministratorProfile.Role.CAREER_ADMIN,
+        )
+
+        self.assertEqual(profile.role, self.AdministratorProfile.Role.CAREER_ADMIN)
+        self.assertTrue(
+            user.groups.filter(
+                name="Career Intelligence: career_admin"
+            ).exists()
+        )
+        self.assertTrue(
+            Group.objects.filter(
+                name="Career Intelligence: career_admin",
+                permissions__codename="manage_careers",
+            ).exists()
+        )
+
+    def test_owner_can_deactivate_administrator_without_removing_other_groups(self):
+        from api.administrator_services import (
+            appoint_administrator,
+            deactivate_administrator,
+        )
+        from django.contrib.auth.models import Group
+
+        user = self.User.objects.create_user(
+            username="deactivated_admin",
+            password="TestPassword@2026",
+        )
+        unrelated_group = Group.objects.create(name="Unrelated Existing Group")
+        user.groups.add(unrelated_group)
+
+        appoint_administrator(
+            actor=self.owner,
+            user=user,
+            role=self.AdministratorProfile.Role.SUPPORT_ADMIN,
+        )
+
+        profile = deactivate_administrator(
+            actor=self.owner,
+            user=user,
+        )
+
+        profile.refresh_from_db()
+        self.assertFalse(profile.is_active)
+        self.assertTrue(user.groups.filter(pk=unrelated_group.pk).exists())
+        self.assertFalse(
+            user.groups.filter(
+                name="Career Intelligence: support_admin"
+            ).exists()
+        )
+
+    def test_owner_can_transfer_ownership_to_active_administrator(self):
+        from api.administrator_services import transfer_system_ownership
+
+        new_owner = self.User.objects.create_user(
+            username="new_workflow_owner",
+            password="TestPassword@2026",
+        )
+        new_profile = self.AdministratorProfile.objects.create(
+            user=new_owner,
+            role=self.AdministratorProfile.Role.CAREER_ADMIN,
+        )
+
+        record = transfer_system_ownership(
+            actor=self.owner,
+            new_owner=new_owner,
+            confirmation="TRANSFER OWNERSHIP",
+            current_password="TestPassword@2026",
+        )
+
+        record.refresh_from_db()
+        old_profile = self.AdministratorProfile.objects.get(user=self.owner)
+        new_profile.refresh_from_db()
+
+        self.assertEqual(record.owner_id, new_owner.pk)
+        self.assertEqual(old_profile.role, self.AdministratorProfile.Role.SUPER_ADMIN)
+        self.assertEqual(new_profile.role, self.AdministratorProfile.Role.OWNER)
+        self.assertTrue(
+            self.owner.groups.filter(
+                name="Career Intelligence: super_admin"
+            ).exists()
+        )
+
+    def test_non_owner_cannot_appoint_administrator(self):
+        from django.core.exceptions import ValidationError
+        from api.administrator_services import appoint_administrator
+
+        ordinary_user = self.User.objects.create_user(
+            username="ordinary_workflow_user",
+            password="TestPassword@2026",
+        )
+        target_user = self.User.objects.create_user(
+            username="unauthorized_target",
+            password="TestPassword@2026",
+        )
+
+        with self.assertRaises(ValidationError):
+            appoint_administrator(
+                actor=ordinary_user,
+                user=target_user,
+                role=self.AdministratorProfile.Role.AUDITOR,
+            )
+
+        self.assertFalse(
+            self.AdministratorProfile.objects.filter(
+                user=target_user
+            ).exists()
+        )
+
+
+class AdministratorAPITests(TestCase):
+    def setUp(self):
+        from django.contrib.auth import get_user_model
+        from rest_framework.test import APIClient
+        from api.models import AdministratorProfile, SystemAdministration
+
+        self.User = get_user_model()
+        self.AdministratorProfile = AdministratorProfile
+        self.client = APIClient()
+
+        self.owner = self.User.objects.create_user(
+            username="api_test_owner",
+            email="api_owner@example.com",
+            password="TestPassword@2026",
+        )
+        self.AdministratorProfile.objects.create(
+            user=self.owner,
+            role=AdministratorProfile.Role.OWNER,
+        )
+        SystemAdministration.objects.create(owner=self.owner)
+
+        self.client.force_authenticate(user=self.owner)
+
+    def create_target_user(self, username):
+        return self.User.objects.create_user(
+            username=username,
+            email=f"{username}@example.com",
+            password="TestPassword@2026",
+        )
+
+    def test_owner_can_appoint_administrator_through_api(self):
+        from django.urls import reverse
+
+        target = self.create_target_user("api_appointed_admin")
+
+        response = self.client.post(
+            reverse("administrator_list_create"),
+            {
+                "user_id": target.pk,
+                "role": self.AdministratorProfile.Role.CAREER_ADMIN,
+            },
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(
+            response.data["administrator"]["role"],
+            self.AdministratorProfile.Role.CAREER_ADMIN,
+        )
+
+    def test_owner_can_change_administrator_role_through_api(self):
+        from django.urls import reverse
+        from api.administrator_services import appoint_administrator
+
+        target = self.create_target_user("api_role_admin")
+        appoint_administrator(
+            actor=self.owner,
+            user=target,
+            role=self.AdministratorProfile.Role.CAREER_ADMIN,
+        )
+
+        response = self.client.post(
+            reverse("administrator_role_change", args=[target.pk]),
+            {"role": self.AdministratorProfile.Role.SUPPORT_ADMIN},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.data["administrator"]["role"],
+            self.AdministratorProfile.Role.SUPPORT_ADMIN,
+        )
+
+    def test_owner_can_deactivate_and_reactivate_through_api(self):
+        from django.urls import reverse
+        from api.administrator_services import appoint_administrator
+
+        target = self.create_target_user("api_reactivate_admin")
+        appoint_administrator(
+            actor=self.owner,
+            user=target,
+            role=self.AdministratorProfile.Role.SUPPORT_ADMIN,
+        )
+
+        deactivate_response = self.client.post(
+            reverse("administrator_deactivate", args=[target.pk]),
+            {},
+            format="json",
+        )
+        self.assertEqual(deactivate_response.status_code, 200)
+
+        reactivate_response = self.client.post(
+            reverse("administrator_reactivate", args=[target.pk]),
+            {},
+            format="json",
+        )
+        self.assertEqual(reactivate_response.status_code, 200)
+        self.assertTrue(
+            self.AdministratorProfile.objects.get(user=target).is_active
+        )
+
+    def test_ownership_transfer_rejects_wrong_password(self):
+        from django.urls import reverse
+        from api.administrator_services import appoint_administrator
+        from api.models import SystemAdministration
+
+        target = self.create_target_user("api_wrong_password_owner")
+        appoint_administrator(
+            actor=self.owner,
+            user=target,
+            role=self.AdministratorProfile.Role.CAREER_ADMIN,
+        )
+
+        response = self.client.post(
+            reverse("system_ownership_transfer"),
+            {
+                "new_owner_id": target.pk,
+                "confirmation": "TRANSFER OWNERSHIP",
+                "current_password": "WrongPassword",
+            },
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(
+            SystemAdministration.objects.get(key="primary").owner_id,
+            self.owner.pk,
+        )
+
+    def test_ownership_transfer_rejects_wrong_confirmation(self):
+        from django.urls import reverse
+        from api.administrator_services import appoint_administrator
+        from api.models import SystemAdministration
+
+        target = self.create_target_user("api_wrong_confirmation_owner")
+        appoint_administrator(
+            actor=self.owner,
+            user=target,
+            role=self.AdministratorProfile.Role.CAREER_ADMIN,
+        )
+
+        response = self.client.post(
+            reverse("system_ownership_transfer"),
+            {
+                "new_owner_id": target.pk,
+                "confirmation": "YES",
+                "current_password": "TestPassword@2026",
+            },
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(
+            SystemAdministration.objects.get(key="primary").owner_id,
+            self.owner.pk,
+        )
+
+    def test_owner_can_transfer_ownership_through_api(self):
+        from django.urls import reverse
+        from api.administrator_services import appoint_administrator
+        from api.models import SystemAdministration
+
+        target = self.create_target_user("api_new_system_owner")
+        appoint_administrator(
+            actor=self.owner,
+            user=target,
+            role=self.AdministratorProfile.Role.CAREER_ADMIN,
+        )
+
+        response = self.client.post(
+            reverse("system_ownership_transfer"),
+            {
+                "new_owner_id": target.pk,
+                "confirmation": "TRANSFER OWNERSHIP",
+                "current_password": "TestPassword@2026",
+            },
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            SystemAdministration.objects.get(key="primary").owner_id,
+            target.pk,
+        )
+from django.test import TestCase
+
+
+class AdministratorRoleBoundaryTests(TestCase):
+    def test_auditor_cannot_gain_career_access_from_direct_or_extra_group_grants(self):
+        from django.contrib.auth import get_user_model
+        from django.contrib.auth.models import Group, Permission
+        from types import SimpleNamespace
+        from api.models import AdministratorProfile
+        from api.permissions import CanManageCareers
+
+        User = get_user_model()
+        auditor = User.objects.create_user(
+            username="role_boundary_auditor",
+            password="TestPassword@2026",
+        )
+        AdministratorProfile.objects.create(
+            user=auditor,
+            role=AdministratorProfile.Role.AUDITOR,
+        )
+
+        permission = Permission.objects.get(
+            content_type__app_label="api",
+            codename="manage_careers",
+        )
+
+        permission_checker = CanManageCareers()
+        request = SimpleNamespace(user=auditor)
+
+        auditor.user_permissions.add(permission)
+        self.assertFalse(permission_checker.has_permission(request, None))
+
+        auditor.user_permissions.remove(permission)
+
+        unrelated_group = Group.objects.create(name="Unrelated Extra Group")
+        unrelated_group.permissions.add(permission)
+        auditor.groups.add(unrelated_group)
+
+        self.assertFalse(permission_checker.has_permission(request, None))

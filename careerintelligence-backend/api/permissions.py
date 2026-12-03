@@ -1,6 +1,8 @@
 ﻿
 from rest_framework.permissions import BasePermission
 
+from .models import AdministratorProfile, SystemAdministration
+
 
 def _is_admin(user):
     """Return True for Django staff and superuser accounts."""
@@ -221,3 +223,123 @@ class IsSkillCatalogueReviewer(BasePermission):
         university = getattr(profile, "university_profile", None)
         return bool(university and university.is_verified)
 
+
+
+# ============================================================
+# CENTRAL ADMINISTRATOR PERMISSIONS
+# ============================================================
+
+def is_system_owner(user):
+    """Only the account recorded as the active system owner qualifies."""
+    if not user or not user.is_authenticated:
+        return False
+
+    try:
+        profile = user.administrator_profile
+    except AdministratorProfile.DoesNotExist:
+        return False
+
+    return bool(
+        profile.is_active
+        and profile.role == AdministratorProfile.Role.OWNER
+        and SystemAdministration.objects.filter(
+            key="primary",
+            owner=user,
+        ).exists()
+    )
+
+
+class BaseAdministratorPermission(BasePermission):
+    """
+    Requires an active administrator profile and the specified Django
+    permission. The verified system owner has all administrator powers.
+    """
+
+    permission_codename = None
+
+    def has_permission(self, request, view):
+        user = request.user
+
+        if not user or not user.is_authenticated:
+            return False
+
+        if is_system_owner(user):
+            return True
+
+        try:
+            profile = user.administrator_profile
+        except AdministratorProfile.DoesNotExist:
+            return False
+
+        if not profile.is_active:
+            return False
+
+        if not self.permission_codename:
+            return False
+
+        # An administrator can never exceed the permissions allowed
+        # by their assigned role, even through direct or extra group grants.
+        from .administrator_services import ROLE_PERMISSIONS
+
+        allowed_permissions = ROLE_PERMISSIONS.get(profile.role, ())
+        if self.permission_codename not in allowed_permissions:
+            return False
+
+        # Do not use user.has_perm() here: Django superusers bypass
+        # individual permissions automatically. Only explicit grants count.
+        from django.contrib.auth.models import Permission
+
+        permission = Permission.objects.filter(
+            content_type__app_label="api",
+            codename=self.permission_codename,
+        ).first()
+
+        if permission is None:
+            return False
+
+        directly_assigned = user.user_permissions.filter(
+            pk=permission.pk
+        ).exists()
+
+        group_assigned = user.groups.filter(
+            permissions=permission
+        ).exists()
+
+        return directly_assigned or group_assigned
+
+
+class IsSystemOwner(BasePermission):
+    def has_permission(self, request, view):
+        return is_system_owner(request.user)
+
+
+class CanManageAdministrators(BaseAdministratorPermission):
+    permission_codename = "manage_administrators"
+
+
+class CanTransferSystemOwnership(BaseAdministratorPermission):
+    permission_codename = "transfer_system_ownership"
+
+
+class CanReviewSkillCatalogue(BaseAdministratorPermission):
+    permission_codename = "review_skill_catalogue"
+
+
+class CanManageUniversities(BaseAdministratorPermission):
+    permission_codename = "manage_universities"
+
+
+class CanManageCareers(BaseAdministratorPermission):
+    permission_codename = "manage_careers"
+
+
+class CanManageEmployers(BaseAdministratorPermission):
+    permission_codename = "manage_employers"
+
+
+class CanManageSupport(BaseAdministratorPermission):
+    permission_codename = "manage_support"
+
+
+class CanViewAdministrationAudit(BaseAdministratorPermission):
+    permission_codename = "view_administration_audit"

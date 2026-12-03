@@ -151,6 +151,7 @@ TEMPLATES = [
 # DATABASE - MYSQL
 # ============================================================
 
+DB_SSL_ENABLED = os.getenv("DB_SSL_ENABLED", "false").lower() == "true"
 
 DATABASES = {
     "default": {
@@ -162,14 +163,14 @@ DATABASES = {
         "PORT": os.getenv("DB_PORT", "3307"),
         "OPTIONS": {
             "charset": "utf8mb4",
-            "ssl": {
-                "server_hostname": os.getenv("DB_HOST", "127.0.0.1"),
-            },
+            **(
+                {"ssl": {"ca": os.getenv("DB_SSL_CA")}}
+                if DB_SSL_ENABLED and os.getenv("DB_SSL_CA")
+                else {}
+            ),
         },
     }
 }
-
-# ============================================================
 # PASSWORD VALIDATION
 # ============================================================
 
