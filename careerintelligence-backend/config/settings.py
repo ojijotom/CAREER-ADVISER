@@ -167,7 +167,7 @@ DATABASES = {
             **(
                 {"ssl": {"ca": os.getenv("DB_SSL_CA")}}
                 if DB_SSL_ENABLED and os.getenv("DB_SSL_CA")
-                else {}
+                else ({"ssl": {}} if DB_SSL_ENABLED else {})
             ),
         },
     }
