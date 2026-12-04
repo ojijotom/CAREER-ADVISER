@@ -15,3 +15,5 @@ python-docx==1.2.0
 gunicorn
 PyMySQL==1.2.3
 phonenumbers==9.0.44
+
+whitenoise==6.9.0

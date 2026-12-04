@@ -1,4 +1,4 @@
-
+﻿
 import os
 from pathlib import Path
 from datetime import timedelta
@@ -69,6 +69,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
 
     # CORS
     "corsheaders.middleware.CorsMiddleware",
@@ -223,6 +224,15 @@ STATIC_URL = "/static/"
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
+
 
 # ============================================================
 # PRIVATE STUDENT DOCUMENT STORAGE
@@ -372,3 +382,4 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 
 # Clickjacking protection
 X_FRAME_OPTIONS = "DENY"
+
