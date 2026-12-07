@@ -45,7 +45,18 @@ export interface AuthTokens {
 
 export interface AuthResponse {
   message: string;
+  verification_required?: boolean;
   pending_verification?: boolean;
+  email_sent?: boolean;
+  email?: string;
+  user: ApiUser;
+  tokens?: AuthTokens;
+}
+
+export interface EmailVerificationResponse {
+  message: string;
+  email_verified: boolean;
+  pending_approval?: boolean;
   user: ApiUser;
   tokens?: AuthTokens;
 }
@@ -124,6 +135,24 @@ export function loginAccount(
   });
 }
 
+export function verifyEmailOTP(
+  email: string,
+  otp: string,
+): Promise<EmailVerificationResponse> {
+  return request<EmailVerificationResponse>("auth/verify-email/", {
+    method: "POST",
+    body: JSON.stringify({ email, otp }),
+  });
+}
+
+export function resendEmailOTP(
+  email: string,
+): Promise<{ message: string }> {
+  return request<{ message: string }>("auth/resend-verification/", {
+    method: "POST",
+    body: JSON.stringify({ email }),
+  });
+}
 export function requestPasswordReset(
   email: string,
 ): Promise<{ message: string }> {
@@ -880,5 +909,6 @@ export function updateStudentSkill(
     },
   );
 }
+
 
 

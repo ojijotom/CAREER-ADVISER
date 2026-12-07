@@ -7,6 +7,7 @@ from rest_framework_simplejwt.views import (
 )
 
 from . import views
+from . import auth_views
 from . import administrator_views
 from .career_guidance import StudentCareerGuidanceView
 
@@ -20,8 +21,18 @@ urlpatterns = [
 
     path(
         "auth/register/",
-        views.RegisterView.as_view(),
+        auth_views.RegisterView.as_view(),
         name="register",
+    ),
+    path(
+        "auth/verify-email/",
+        auth_views.VerifyEmailOTPView.as_view(),
+        name="verify_email",
+    ),
+    path(
+        "auth/resend-verification/",
+        auth_views.ResendEmailOTPView.as_view(),
+        name="resend_email_otp",
     ),
     path(
         "auth/login/",

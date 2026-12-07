@@ -1,8 +1,10 @@
-﻿import { useState, useEffect, type FormEvent } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth, roleHome, type UserRole } from "../../auth/AuthContext";
 import {
   registerAccount,
+  verifyEmailOTP,
+  resendEmailOTP,
   getPublicUniversities,
   type PublicUniversity,
 } from "../../api";
@@ -59,6 +61,13 @@ export default function Register() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
+  const [verificationRequired, setVerificationRequired] = useState(false);
+  const [verificationEmail, setVerificationEmail] = useState("");
+  const [otp, setOtp] = useState("");
+  const [verifying, setVerifying] = useState(false);
+  const [resending, setResending] = useState(false);
+  const [pendingApproval, setPendingApproval] = useState(false);
+  const [verificationMessage, setVerificationMessage] = useState("");
 
   useEffect(() => {
     if (!success) return;
@@ -132,8 +141,15 @@ export default function Register() {
     try {
       const result = await registerAccount(payload);
       const profile = result.user;
-      if (result.pending_verification) {
-        setSuccess(result.message);
+      if (result.verification_required || result.pending_verification) {
+        setVerificationRequired(true);
+        setVerificationEmail(result.email || profile.email);
+        setOtp("");
+        setVerificationMessage(
+          result.email_sent === false
+            ? "Your account was created, but the email could not be delivered. Please use Resend code."
+            : result.message
+        );
         return;
       }
       if (!result.tokens) {
@@ -178,6 +194,91 @@ export default function Register() {
     }
   };
 
+  const handleVerifyEmail = async () => {
+    setError("");
+    setVerificationMessage("");
+
+    if (!/^\d{6}$/.test(otp)) {
+      setError("Enter the six-digit verification code.");
+      return;
+    }
+
+    setVerifying(true);
+
+    try {
+      const result = await verifyEmailOTP(verificationEmail, otp);
+      const profile = result.user;
+
+      if (result.pending_approval) {
+        setPendingApproval(true);
+        setVerificationMessage(
+          result.message || "Your email is verified. Your university account is awaiting administrator approval."
+        );
+        return;
+      }
+
+      if (!result.tokens) {
+        throw new Error("Email verified, but login tokens were not returned. Please contact support.");
+      }
+
+      const fullName =
+        `${profile.first_name} ${profile.last_name}`.trim() ||
+        profile.username;
+
+      signIn(
+        {
+          id: profile.id,
+          username: profile.username,
+          name: fullName,
+          email: profile.email,
+          role: profile.role,
+          organisation: profile.role === "student" ? undefined : institution.trim(),
+          phone_number: profile.phone_number,
+        },
+        result.tokens,
+      );
+
+      const redirectTo = location.state?.from?.pathname;
+
+      if (
+        profile.role === "student" &&
+        redirectTo &&
+        redirectTo.startsWith("/jobs/")
+      ) {
+        navigate(redirectTo, { replace: true });
+      } else {
+        navigate(roleHome(profile.role), { replace: true });
+      }
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Verification failed. Please try again."
+      );
+    } finally {
+      setVerifying(false);
+    }
+  };
+
+  const handleResendCode = async () => {
+    setError("");
+    setVerificationMessage("");
+    setResending(true);
+
+    try {
+      const result = await resendEmailOTP(verificationEmail);
+      setVerificationMessage(result.message);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Could not resend the verification code. Please try again."
+      );
+    } finally {
+      setResending(false);
+    }
+  };
+
   return (
     <section className="auth-card register-card">
       <div className="auth-heading">
@@ -186,6 +287,8 @@ export default function Register() {
         <p>Choose how you will use Career Intelligence.</p>
       </div>
 
+      {!verificationRequired && (
+      <>
       <div className="role-grid">
         {roleOptions.map((option) => (
           <button
@@ -446,6 +549,70 @@ export default function Register() {
             : `Create ${roleOptions.find((r) => r.value === role)?.title} account`}
         </button>
       </form>
+      </>
+      )}
+
+      {verificationRequired && (
+        <div className="form email-verification-panel">
+          {pendingApproval ? (
+            <div role="status">
+              <h2>Email verified successfully</h2>
+              <p>{verificationMessage}</p>
+              <p>Your university account will become accessible after administrator approval.</p>
+            </div>
+          ) : (
+            <>
+              <h2>Verify your email address</h2>
+              <p>
+                Enter the six-digit code sent to <strong>{verificationEmail}</strong>.
+                The code expires after 10 minutes.
+              </p>
+
+              {verificationMessage && (
+                <div className="registration-toast" role="status">
+                  {verificationMessage}
+                </div>
+              )}
+
+              <label>
+                Six-digit verification code
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  maxLength={6}
+                  value={otp}
+                  onChange={(event) =>
+                    setOtp(event.target.value.replace(/\D/g, "").slice(0, 6))
+                  }
+                  placeholder="Enter 6-digit code"
+                  required
+                />
+              </label>
+
+              {error && <div className="auth-error" role="alert">{error}</div>}
+
+              <button
+                className="primary-button full"
+                type="button"
+                onClick={handleVerifyEmail}
+                disabled={verifying || otp.length !== 6}
+              >
+                {verifying ? "Verifying..." : "Verify email"}
+              </button>
+
+              <button
+                className="primary-button full"
+                type="button"
+                onClick={handleResendCode}
+                disabled={resending || verifying}
+              >
+                {resending ? "Sending..." : "Resend verification code"}
+              </button>
+            </>
+          )}
+        </div>
+      )}
 
       <p className="auth-switch">
         Already have an account? <Link to="/login">Sign in</Link>

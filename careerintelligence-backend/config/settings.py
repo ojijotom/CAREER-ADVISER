@@ -1,4 +1,4 @@
-﻿
+
 import os
 from pathlib import Path
 from datetime import timedelta
@@ -249,54 +249,20 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 6 * 1024 * 1024  # 6 MB
 
 # ============================================================
 # EMAIL CONFIGURATION
-# ============================================================
+# Use SMTP in both local development and production.
 
-if DEBUG:
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 
-    # Development: display emails in the terminal
-    EMAIL_BACKEND = (
-        "django.core.mail.backends.console.EmailBackend"
-    )
-
-else:
-
-    # Production: send emails through SMTP
-    EMAIL_BACKEND = (
-        "django.core.mail.backends.smtp.EmailBackend"
-    )
-
-    EMAIL_HOST = os.getenv(
-        "DJANGO_EMAIL_HOST",
-        "smtp.gmail.com"
-    )
-
-    EMAIL_PORT = int(
-        os.getenv("DJANGO_EMAIL_PORT", "587")
-    )
-
-    EMAIL_HOST_USER = os.getenv(
-        "DJANGO_EMAIL_USER",
-        ""
-    )
-
-    EMAIL_HOST_PASSWORD = os.getenv(
-        "DJANGO_EMAIL_PASSWORD",
-        ""
-    )
-
-    EMAIL_USE_TLS = os.getenv(
-        "DJANGO_EMAIL_USE_TLS",
-        "True"
-    ).lower() in ("true", "1", "yes")
-
-    EMAIL_USE_SSL = False
-
-    EMAIL_TIMEOUT = 10
-
-    DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+EMAIL_HOST = os.getenv("DJANGO_EMAIL_HOST", "smtp.gmail.com")
+EMAIL_PORT = int(os.getenv("DJANGO_EMAIL_PORT", "587"))
+EMAIL_HOST_USER = os.getenv("DJANGO_EMAIL_USER", "")
+EMAIL_HOST_PASSWORD = os.getenv("DJANGO_EMAIL_PASSWORD", "")
+EMAIL_USE_TLS = os.getenv("DJANGO_EMAIL_USE_TLS", "True").lower() in ("true", "1", "yes")
+EMAIL_USE_SSL = False
+EMAIL_TIMEOUT = 10
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER or "Career Adviser <noreply@example.com>"
 
 
-# ============================================================
 # DJANGO REST FRAMEWORK
 # ============================================================
 
