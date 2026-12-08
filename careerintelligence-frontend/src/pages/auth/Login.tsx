@@ -12,6 +12,7 @@ const roleLabels: Record<UserRole, string> = {
 export default function Login() {
  const navigate = useNavigate();
   const location = useLocation();
+  const registrationSuccess = location.state?.registrationSuccess;
   const { signIn } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -76,6 +77,12 @@ export default function Login() {
         <h1>Sign in</h1>
         <p>Continue your Career Intelligence journey.</p>
       </div>
+
+      {registrationSuccess && (
+        <p className="auth-success" role="status">
+          {registrationSuccess}
+        </p>
+      )}
 
       <form onSubmit={handleSubmit} className="form">
         <label>

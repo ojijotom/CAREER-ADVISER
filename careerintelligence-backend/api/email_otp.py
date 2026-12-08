@@ -1,4 +1,5 @@
-﻿import secrets
+﻿import logging
+import secrets
 from datetime import timedelta
 
 from django.conf import settings
@@ -12,6 +13,8 @@ from .models import EmailVerification
 OTP_EXPIRY_MINUTES = 10
 OTP_RESEND_COOLDOWN_SECONDS = 60
 OTP_MAX_ATTEMPTS = 5
+
+logger = logging.getLogger(__name__)
 
 
 def issue_email_otp(user):
@@ -83,6 +86,12 @@ def issue_email_otp(user):
             fail_silently=False,
         )
     except Exception:
+        logger.exception(
+            "Email OTP delivery failed for user_id=%s email=%s",
+            user.id,
+            user.email,
+        )
+
         # Invalidate the code if delivery fails.
         verification.otp_hash = ""
         verification.otp_expires_at = None

@@ -44,19 +44,30 @@ class RegisterView(APIView):
 
         user = serializer.save()
 
-        try:
-            sent, message = issue_email_otp(user)
-        except Exception:
+        is_student = (
+            user.career_profile.role == UserProfile.Role.STUDENT
+        )
+
+        if is_student:
             sent = False
             message = (
-                "Your account was created, but the verification email "
-                "could not be delivered. Please try resending the code."
+                "Your student account was created successfully. "
+                "You can now sign in without email verification."
             )
+        else:
+            try:
+                sent, message = issue_email_otp(user)
+            except Exception:
+                sent = False
+                message = (
+                    "Your account was created, but the verification email "
+                    "could not be delivered. Please try resending the code."
+                )
 
         return Response(
             {
                 "message": message,
-                "verification_required": True,
+                "verification_required": not is_student,
                 "email_sent": sent,
                 "email": user.email,
                 "user": build_user_response(user),

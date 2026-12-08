@@ -255,12 +255,21 @@ class EmailOrUsernameTokenObtainPairSerializer(
         except EmailVerification.DoesNotExist:
             email_verification = None
 
-        if email_verification and not email_verification.is_verified:
+        profile = getattr(self.user, "career_profile", None)
+
+        is_student = (
+            profile is not None
+            and profile.role == UserProfile.Role.STUDENT
+        )
+
+        if (
+            not is_student
+            and email_verification
+            and not email_verification.is_verified
+        ):
             raise AuthenticationFailed(
                 "Please verify your email address before signing in."
             )
-
-        profile = getattr(self.user, "career_profile", None)
 
         if profile and profile.role == UserProfile.Role.UNIVERSITY:
             university = getattr(profile, "university_profile", None)

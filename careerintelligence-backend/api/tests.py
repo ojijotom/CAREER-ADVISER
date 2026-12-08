@@ -102,8 +102,12 @@ class AuthenticationAPITests(TestCase):
         self.assertTrue(
             hasattr(user.career_profile, "student_profile")
         )
-        self.assertIn("access", response.data["tokens"])
-        self.assertIn("refresh", response.data["tokens"])
+        self.assertFalse(response.data["verification_required"])
+        self.assertFalse(response.data["email_sent"])
+        self.assertNotIn("tokens", response.data)
+
+        verification = user.email_verification
+        self.assertFalse(verification.is_verified)
 
     def test_student_registration_with_verified_university(self):
         university_response = self.register_user(
@@ -296,7 +300,7 @@ class AuthenticationAPITests(TestCase):
         self.assertIn("access", response.data)
         self.assertIn("refresh", response.data)
 
-    def test_login_rejects_unverified_email(self):
+    def test_login_allows_unverified_student_email(self):
         self.register_user()
 
         response = self.client.post(
@@ -310,13 +314,26 @@ class AuthenticationAPITests(TestCase):
 
         self.assertEqual(
             response.status_code,
-            status.HTTP_401_UNAUTHORIZED,
+            status.HTTP_200_OK,
         )
 
-    def test_authenticated_user_can_access_profile(self):
-        registration = self.register_user()
+        self.assertIn("access", response.data)
+        self.assertIn("refresh", response.data)
 
-        access_token = registration.data["tokens"]["access"]
+    def test_authenticated_user_can_access_profile(self):
+        self.register_user()
+
+        login = self.client.post(
+            self.login_url,
+            {
+                "username": "teststudent",
+                "password": self.password,
+            },
+            format="json",
+        )
+
+        self.assertEqual(login.status_code, status.HTTP_200_OK)
+        access_token = login.data["access"]
 
         self.client.credentials(
             HTTP_AUTHORIZATION=f"Bearer {access_token}"
@@ -343,9 +360,19 @@ class AuthenticationAPITests(TestCase):
         )
 
     def test_refresh_token_returns_new_access_token(self):
-        registration = self.register_user()
+        self.register_user()
 
-        refresh_token = registration.data["tokens"]["refresh"]
+        login = self.client.post(
+            self.login_url,
+            {
+                "username": "teststudent",
+                "password": self.password,
+            },
+            format="json",
+        )
+
+        self.assertEqual(login.status_code, status.HTTP_200_OK)
+        refresh_token = login.data["refresh"]
 
         response = self.client.post(
             self.refresh_url,

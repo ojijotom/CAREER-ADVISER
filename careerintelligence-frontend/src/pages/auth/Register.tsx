@@ -152,6 +152,18 @@ export default function Register() {
         );
         return;
       }
+      if (profile.role === "student" && !result.tokens) {
+        navigate("/login", {
+          replace: true,
+          state: {
+            registrationSuccess:
+              result.message ||
+              "Your student account has been created. Please sign in.",
+          },
+        });
+        return;
+      }
+
       if (!result.tokens) {
         throw new Error("Registration completed, but login tokens were not returned.");
       }
